@@ -1,0 +1,32 @@
+name: build
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, out: VoxCAT-windows.exe}
+          - {os: macos-latest, out: VoxCAT-macos.zip}
+          - {os: ubuntu-22.04, out: VoxCAT-linux}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover tests
+      - run: pyinstaller VoxCAT.spec
+      - if: runner.os == 'Windows'
+        run: move dist\VoxCAT.exe ${{ matrix.out }}
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/VoxCAT.app ${{ matrix.out }}
+      - if: runner.os == 'Linux'
+        run: mv dist/VoxCAT ${{ matrix.out }}
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.out }}', path: '${{ matrix.out }}'}
