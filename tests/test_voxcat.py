@@ -39,7 +39,7 @@ class Patch(unittest.TestCase):
     def test_patch_has_fixed_target(self):
         p = firmware.load_patch()
         self.assertEqual(p['stock_sha256'], firmware.STOCK_SHA256)
-        self.assertEqual(p['output_sha256'], '71624ef1c3c9ae9e1479a3724774258b4c18c9271d7b701f513468a69a118a45')
+        self.assertEqual(p['output_sha256'], '73f53432333a589e512733158831b0b8a203639b8dc55e276d51a9d0f7d6bb83')
 
     @unittest.skipUnless(Path(STOCK).exists(), 'stock firmware not present; run "voxcat check" first')
     def test_build(self):

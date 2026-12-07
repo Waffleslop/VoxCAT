@@ -14,7 +14,7 @@ STOCK_URL = 'https://pubdatas.oss-cn-shenzhen.aliyuncs.com/firmware/v58/be-80.fo
 STOCK_SHA256 = '72fec1968ed2cf23a24d7643df821183d43a15ffffe86fed398162e67a58565f'
 SIZE = 0x16c400
 STOCK_NAME = 'BTECH-BS-50-build58-be-80.fot'
-PATCH = Path(__file__).resolve().parent / 'patches' / 'echocat-r1.json'
+PATCH = Path(__file__).resolve().parent / 'patches' / 'echocat-r2.json'
 
 Section = namedtuple('Section', 'table payload count seed')
 SECTIONS = (Section(0x200, 0x1400, 2109, 0x8F012F81), Section(0x108e00, 0x109600, 777, 0))

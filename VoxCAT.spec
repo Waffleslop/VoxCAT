@@ -1,6 +1,6 @@
 # PyInstaller recipe. Build: pyinstaller VoxCAT.spec
 import sys
-a = Analysis(['run_voxcat.py'], datas=[('voxcat/patches/echocat-r1.json', 'voxcat/patches')])
+a = Analysis(['run_voxcat.py'], datas=[('voxcat/patches/echocat-r2.json', 'voxcat/patches')])
 pyz = PYZ(a.pure)
 if sys.platform == 'darwin':
     exe = EXE(pyz, a.scripts, exclude_binaries=True, name='VoxCAT', console=False)

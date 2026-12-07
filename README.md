@@ -99,7 +99,7 @@ copy is your way back.
 - The original firmware is accepted only if its SHA-256 is
   `72fec1968ed2cf23a24d7643df821183d43a15ffffe86fed398162e67a58565f`.
 - The ECHOCAT firmware is accepted only if, after patching, its SHA-256 is
-  `71624ef1c3c9ae9e1479a3724774258b4c18c9271d7b701f513468a69a118a45`. That is the exact image tested
+  `73f53432333a589e512733158831b0b8a203639b8dc55e276d51a9d0f7d6bb83`. That is the exact image tested
   on hardware.
 - Before any firmware is written VoxCAT checks that the device offers the BS-50 update service, that
   the Bluetooth link can carry the packet size the update needs, and that the microphone agrees to the
@@ -160,7 +160,7 @@ Tests: `python -m unittest discover tests`
 
 ## What is in the patch
 
-`voxcat/patches/echocat-r1.json` lists the bytes VoxCAT changes and where. It was written for BS-50
+`voxcat/patches/echocat-r2.json` lists the bytes VoxCAT changes and where. It was written for BS-50
 firmware build 58 and works on nothing else.
 
 ## Author and licence
