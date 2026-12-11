@@ -12,6 +12,7 @@ RX = '0000ff14-0000-1000-8000-00805f9b34fb'
 BLOCK, PACKET = 1024, 509
 PACKET_DELAY = 0.15
 KNOWN_OTA_VERSIONS = (784, 880)
+MTU_WAIT = 15
 
 
 class OtaError(Exception):
@@ -110,7 +111,17 @@ async def flash(device, data, log=print, progress=None, confirm=None):
         if (tx is None or rx is None or 'write-without-response' not in tx.properties
                 or 'notify' not in rx.properties):
             raise OtaError('this device does not offer the BS-50 update service; nothing was sent')
+        # Windows reports the 20-byte default until its packet-size exchange finishes, which can
+        # be some seconds after the connection is up. Wait for it before deciding.
         limit = getattr(tx, 'max_write_without_response_size', PACKET)
+        waited = 0.0
+        while limit < PACKET and waited < MTU_WAIT:
+            if not waited:
+                log(f'Connected. The link reports {limit}-byte packets so far; waiting up to '
+                    f'{MTU_WAIT} seconds for the larger size')
+            await asyncio.sleep(0.5)
+            waited += 0.5
+            limit = getattr(tx, 'max_write_without_response_size', PACKET)
         log(f'Connected. Largest packet this link allows: {limit} bytes')
         if limit < PACKET:
             raise OtaError(f'this Bluetooth link only allows {limit}-byte packets and the update needs '
